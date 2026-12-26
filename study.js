@@ -38,18 +38,32 @@ const tabs=[['learn','cap','练习'],['library','book','搭配库'],['missed','m
 const navTitle=()=>tabs.find(t=>t[0]===page)[2]
 const current=()=>byId.get(db.round.queue[db.round.index]?.id)
 function dayInfo(){return db.days[today()]??={ids:[],answers:0,correct:0}}
+const shelves=[
+  {name:'高考专项',groups:[9,11,14,17,15,16,12,18]},
+  {name:'基础',groups:[0,1,2,3,4,13]},
+  {name:'进阶',groups:[5,6,7,8,10]}
+]
+let shelf=0
+const grouped=categories.map((_,i)=>bank.filter(c=>c.group===i))
+const order=[0,1,2,3,4,9,14,11,18,15,5,6,16,12,7,10,17,8,13]
+const rotation=Array.from({length:Math.max(...grouped.map(g=>g.length))},(_,i)=>order.map(g=>grouped[g][i]).filter(Boolean)).flat()
+function topical(list){
+  const cards=shuffled(list)
+  const ids=new Set(cards.map(c=>c.id))
+  return [...due().filter(c=>ids.has(c.id)),...cards.filter(c=>!rec(c)),...cards.filter(c=>rec(c)?.due>today())].slice(0,db.size)
+}
 function planned(){
   // Mix topics from the start, keeping the first examples approachable.
-  let unseen=bank.filter(c=>!rec(c)).sort((a,b)=>bank.indexOf(a)%24-bank.indexOf(b)%24)
+  const unseen=rotation.filter(c=>!rec(c))
   return [...due(),...unseen].slice(0,db.size)
 }
 function entry(c,retry=false){
   const typed=db.mode==='type'||(db.mode==='auto'&&(retry||!!rec(c)))
   return {id:c.id,retry,review:!!rec(c),typed,initialType:typed,variant:rec(c)?.next||0,options:shuffled([c.answer,...c.wrong])}
 }
-function start(list,label='今日练习',extra=false){
+function start(list,label='今日练习',extra=false,topic=-1){
   const queue=list.map(c=>entry(c))
-  db.round={queue,label,index:0,total:queue.length,extra,day:today()}
+  db.round={queue,label,index:0,total:queue.length,extra,topic,day:today()}
   page='learn';save()
 }
 function navigation(){
@@ -74,10 +88,12 @@ function question(){
   const answer=before?c.answer:c.answer[0].toUpperCase()+c.answer.slice(1)
   const blank=f?`<span class="filled">${answer}</span>`:'<span class="blank" role="img" aria-label="空格"></span>'
   const bar=r.queue.map((e,i)=>'<span class="'+(e.feedback?(e.feedback.ok&&!e.feedback.guess?'done':'again'):i===r.index?'now':'')+'"></span>').join('')
+  const cue=lemmas[c.id]
+  const compact=q.options.some(o=>o.length>7)
   const card=`<div class="between"><h1>${title}</h1><span class="count"><b>${String(r.index+1).padStart(2,'0')}</b> / ${r.queue.length}</span></div>
     <div class="progress" aria-hidden="true">${bar}</div>
     <div class="stack"><section class="paper"><div class="between"><span class="row tag">${ico('cards')}${categories[c.group]}</span>${markButton(c)}</div>
-    <div class="question"><p class="prompt" lang="en">${before}${blank}${after}</p><p class="meaning">${cn}</p></div></section></div>`
+    <div class="question"><p class="prompt" lang="en">${before}${blank}${after}</p><p class="meaning">${cn}</p>${cue&&!f?'<p class="cue">用所给词的适当形式填空 · <b lang="en">'+cue+'</b></p>':''}</div></section></div>`
   let content
   if(f){
     const retry=!f.ok||f.guess
@@ -88,12 +104,13 @@ function question(){
     <p>${c.meaning}。${c.hint}</p><div class="actions">${f.ok&&!f.guess&&!q.retry?btn('guess','我是猜的','minor'):''}${btn('next',(r.index===r.queue.length-1?'查看小结':'下一题')+ico('next'),'primary')}</div></section>`
   }else{
     const opts=q.options.map((v,i)=>btn('pick:'+i,'<span class="letter">'+'ABCD'[i]+'</span>'+v,'option')).join('')
-    const field=`<form class="row"><input aria-label="填入一个英文单词" maxlength="22" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" lang="en" enterkeyhint="done" placeholder="填一个词${c.group===2?'，首字母 '+c.answer[0]:''}" required><button class="primary">提交</button></form>`
-    content=(q.typed?field:'<div class="options">'+opts+'</div>')+`<div class="actions">${btn('toggle',q.typed?ico('list')+'看选项':ico('pen')+'自己填','minor')}<span class="divider"></span>${btn('skip',ico('bulb')+'想不起来','minor')}</div>`
+    const field=`<form class="row"><input aria-label="填入一个英文单词" maxlength="22" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" lang="en" enterkeyhint="done" placeholder="填一个词${(c.group===2||c.group===8||(!cue&&c.answer.length>=5))?'，首字母 '+c.answer[0]:''}" required><button class="primary">提交</button></form>`
+    content=(q.typed?field:'<div class="options'+(compact?' compact':'')+'">'+opts+'</div>')+`<div class="actions">${btn('toggle',q.typed?ico('list')+'看选项':ico('pen')+'自己填','minor')}<span class="divider"></span>${btn('skip',ico('bulb')+'想不起来','minor')}</div>`
   }
   main.innerHTML=card+content
 }
 const alternatives={
+ ...acceptedForms,
  'depend on sth.':['upon'],'focus on sth.':['upon'],'insist on doing sth.':['upon'],'dream of doing sth.':['about'],'prefer A to B':['over'],
  'be different from sth.':['to','than'],'be short of sth.':['on'],'get along with sb.':['on'],'keep in touch with sb.':['stay'],
  'draw a conclusion':['reach','form'],'reach an agreement':['make','strike'],
@@ -142,12 +159,15 @@ function showFeedback(){
 }
 function stats(items){return '<div class="stats">'+items.map(([a,b])=>'<div><b>'+a+'</b><small>'+b+'</small></div>').join('')+'</div>'}
 function summary(){
+  const topic=db.round.topic
+  const nextTopic=grouped[topic]?.filter(c=>!rec(c)||rec(c).due<=today()).length||0
   const r=db.round,base=r.queue.filter(q=>!q.retry),right=base.filter(q=>q.feedback.ok&&!q.feedback.guess).length
   const review=base.filter(q=>!q.feedback.ok||q.feedback.guess), more=planned().length
   main.innerHTML=`<section class="summary">${ico('check')}<h1>${r.total?'本轮完成':'今天的复习已完成'}</h1>
     ${r.total?stats([[r.total,'练习搭配'],[right,'首答正确'],[review.length,'需要巩固']]):''}
     <p class="info">${review.length?'需要巩固的搭配已安排明天复习。':'到期的搭配会优先出现在下一轮。'}<br>${due().length?'还有 '+due().length+' 组到期。':'今天没有待复习的搭配了。'}</p>
-    ${btn(more?'new':'all',more?'再练 '+more+' 组':'自由练习','primary')}</section>
+    ${nextTopic?btn('continueTopic','继续本专项 · '+Math.min(nextTopic,db.size)+' 组','primary')+'<br>':''}
+    ${btn(more?'new':'all',more?(nextTopic?'回到综合练习':'再练 '+more+' 组'):'自由练习',nextTopic?'minor':'primary')}</section>
     ${review.length?'<h3>需要巩固</h3><div class="list">'+review.map(q=>line(byId.get(q.id))).join('')+'</div>':''}`
 }
 function line(c){
@@ -155,25 +175,31 @@ function line(c){
   const status=active(c)?'待巩固':s?.due<=today()?'待复习':s?'已练习':''
   return btn('card:'+bank.indexOf(c),`<span><b lang="en">${c.phrase}</b><small>${c.meaning}</small></span><small style="${active(c)?'color:#a65b00':''}">${status}</small>${ico('next')}`,'line')
 }
+const normalize=s=>s.toLowerCase().replaceAll('’',"'").replace(/\s+/g,' ').trim()
+const searchText=new Map(bank.map(c=>[c.id,normalize([c.phrase,c.meaning,categories[c.group],...c.examples.flatMap(([en,cn])=>[en.replace('_',c.answer),cn])].join(' '))]))
 function collection(){
-  return bank.filter(c=>(page==='saved'?marked(c):page==='missed'?(missedFilter?rec(c)?.miss:active(c)):category===-1||c.group===category)
-    &&(c.phrase+' '+c.meaning).toLowerCase().includes(search.trim().toLowerCase()))
+  return bank.filter(c=>(page==='saved'?marked(c):page==='missed'?(missedFilter?rec(c)?.miss:active(c)):category===-1?(search.trim()||shelves[shelf].groups.includes(c.group)):c.group===category)
+    &&searchText.get(c.id).includes(normalize(search)))
 }
 function library(){
   const heading=page==='library'&&category>=0?categories[category]:navTitle()
-  main.innerHTML=`<div class="between"><div class="row">${category>=0?btn('back',ico('back'),'','返回搭配库'):''}<h1>${heading}</h1></div><div id="practice"></div></div>
-    <label class="search">${ico('search')}<input type="search" value="${esc(search)}" placeholder="搜索搭配或中文释义" aria-label="搜索搭配或中文释义"></label>
+  main.innerHTML=`<div class="between libraryTitle"><div class="row">${category>=0?btn('back',ico('back'),'','返回搭配库'):''}<h1>${heading}</h1></div><div id="practice"></div></div>
+    <label class="search">${ico('search')}<input type="search" value="${esc(search)}" placeholder="搜索搭配、例句或中文" aria-label="搜索搭配、例句或中文"></label>
     ${page==='missed'?'<div class="tabs">'+['待巩固','历史错题'].map((t,i)=>btn('filter:'+i,t,missedFilter===i?'active':'')).join('')+'</div><p class="sub">答错或猜对的搭配会留在待巩固中。到期后独立填对，就会移出。</p>':''}
+    ${page==='library'&&category<0?'<section id="shelf"><div class="tabs">'+shelves.map((t,i)=>btn('shelf:'+i,t.name,shelf===i?'active':'').replace('<button','<button aria-pressed="'+(shelf===i)+'"')).join('')+'</div></section>':''}
+    <p class="sub" id="tally"></p>
     <div class="list"></div>`
   drawList()
 }
 function drawList(){
-  const list=collection(),books=page==='library'&&category<0&&!search
+  const list=collection(),books=page==='library'&&category<0&&!search.trim()
+  if($('#shelf'))$('#shelf').hidden=!books
+  $('#tally').textContent=books?'共 '+bank.length.toLocaleString('en-US')+' 组 · '+shelves[shelf].name+' '+list.length+' 组':list.length?'已练 '+list.filter(rec).length+' / '+list.length+' 组':''
   $('#practice').innerHTML=list.length?btn('practice','练习 '+Math.min(db.size,list.length)+' 组','soft'):''
   const msg=search?'没找到匹配的搭配':page==='missed'?(missedFilter?'还没有答错的题':'暂时没有需要巩固的搭配'):'点题卡右上角的书签，收藏想再看的搭配'
-  $('.list').innerHTML=books?categories.map((name,i)=>{
-    const group=list.filter(c=>c.group===i)
-    return btn('category:'+i,`<div class="notebook" style="--cover:${['#56799b','#53877c','#b87360','#82769b','#b59150'][i]}">${ico('book')}</div><span><b>${name}</b><small>已练 ${group.filter(rec).length} / ${group.length} 组</small></span>${ico('next')}`,'line bookrow')
+  $('.list').innerHTML=books?shelves[shelf].groups.map((i,position)=>{
+    const group=grouped[i],name=categories[i]
+    return btn('category:'+i,`<div class="notebook" style="--cover:${['#56799b','#53877c','#b87360','#82769b','#b59150'][position%5]}">${ico('book')}</div><span><b>${name}</b><small>已练 ${group.filter(rec).length} / ${group.length} 组</small></span>${ico('next')}`,'line bookrow')
   }).join(''):list.length?list.map(line).join(''):`<div class="empty">${ico(search?'search':page==='saved'?'mark':'book')}<p class="info">${msg}</p>${btn('nav:learn','回到练习','soft')}</div>`
 }
 function popup(title,content){
@@ -211,13 +237,14 @@ function settings(){
   popup('练习设置',`<label class="line">每轮搭配${select('size',[5,10,15,20].map(v=>[v,v+' 组']))}</label>
   <label class="line">答题方式${select('mode',[['auto','新题选择，复习填空'],['type','先自己填'],['pick','先看选项']])}</label>
   <p>设置从下一轮开始生效。答题时也可以随时切换。</p>
+  <h3>深圳高中英语练习</h3><p>搭配库收录 ${bank.length} 组搭配和句型，含广东听说、语法填空、阅读、完形和写作。题目为自编练习，分类不代表官方考纲或命中率。听说题可先口头提问，答完后点喇叭跟读。</p>
   <h3>怎样记得更牢？</h3><p>读完句子，先在心里说出完整搭配，再作答。猜对了就点“我是猜的”。回练会换一个句子，试着不看选项填出来。</p>
   <p>下次打开时先复习到期的搭配。按期答对后，间隔依次为 1、3、7、14、30、60 天。答错或猜对会在本轮加练一次，明天再复习。</p>
   ${btn('restart','重新组题','soft')} ${btn('close','完成','primary')}`)
 }
 let pending
-function requestStart(list,label,extra){
-  pending=()=>{modal.close();start(list,label,extra);render()}
+function requestStart(list,label,extra,topic=-1){
+  pending=()=>{modal.close();start(list,label,extra,topic);render()}
   const r=db.round
   if(r&&r.index<r.queue.length&&(r.index||r.queue[0].feedback)){
     popup('开始新一轮？','<p>已答题目的学习记录会保留，本轮剩余题目将被替换。</p><div class="actions">'+btn('close','取消','soft')+btn('confirm','开始新一轮','primary')+'</div>')
@@ -249,10 +276,12 @@ document.addEventListener('click',e=>{
     case 'speak':speak(current(),q.variant);break
     case 'read':{const [id,i]=arg.split(',');speak(bank[id],+i);break}
     case 'card':card(+arg);break
+    case 'shelf':shelf=+arg;render();break
+    case 'continueTopic':start(topical(grouped[r.topic].filter(c=>!rec(c)||rec(c).due<=today())),categories[r.topic],true,r.topic);render();break
     case 'category':category=+arg;render();break
     case 'back':category=-1;search='';render();break
     case 'filter':missedFilter=+arg;render();break
-    case 'practice':requestStart(shuffled(collection()).slice(0,db.size),category<0?navTitle()+'练习':categories[category],true);break
+    case 'practice':requestStart(topical(collection()),category<0?(page==='library'&&!search.trim()?shelves[shelf].name+'练习':navTitle()+'练习'):categories[category],true,page==='library'&&!search.trim()?category:-1);break
     case 'settings':settings();break
     case 'stats':showStats();break
     case 'restart':{const list=planned();requestStart(list.length?list:shuffled(bank).slice(0,db.size),'今日练习',!list.length);break}
@@ -284,4 +313,4 @@ function refreshDay(){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDay()})
 refreshDay();render();if(db.round?.queue[db.round.index]?.feedback)showFeedback()
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{})
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{})

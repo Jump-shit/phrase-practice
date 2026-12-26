@@ -110,3 +110,21 @@ body:has(form input:focus) nav.glass{position:relative;width:max-content;bottom:
 .feedback h3{min-width:0;overflow-wrap:anywhere}
 .feedback small{flex-shrink:0}
 @media(max-width:365px){.feedback h3{font-size:15px}}
+.cue{color:#646b75;font-size:13px;margin:9px auto 0}.cue b{font-size:15px;color:var(--blue)}
+.options.compact .option{font-size:clamp(15px,4vw,20px);padding-left:32px}
+.options.compact .letter{left:8px;width:22px;line-height:22px;font-size:11px}
+.libraryTitle .row{min-width:0}
+.libraryTitle h1{font-size:clamp(20px,5.7vw,30px);text-wrap:balance}
+#practice{flex-shrink:0}
+#practice button{padding-inline:15px}
+#tally{font-size:13px;padding:3px 3px 0}
+#tally:empty{display:none}
+.bookrow{gap:18px;padding:14px 4px}
+.notebook{height:82px;width:64px}
+.tabs button{min-height:44px}
+h1{overflow-wrap:anywhere}
+.option{overflow-wrap:anywhere}
+.count{white-space:nowrap}
+.question{padding-inline:7px}
+@media(max-width:385px){.options.compact{grid-template-columns:1fr;gap:9px}.options.compact .option{min-height:46px;padding:0 32px;font-size:17px}.options.compact .letter{left:16px}.libraryTitle h1{font-size:19px}.libraryTitle .row button{min-width:36px}.libraryTitle{gap:5px}#practice button{padding-inline:12px}}
+@media(max-height:750px) and (max-width:480px){body:has(.options.compact) nav.glass{position:relative;width:max-content;bottom:auto;margin-top:20px}body:has(.options.compact){padding-bottom:18px}}
