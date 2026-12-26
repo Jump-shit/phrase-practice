@@ -1,4 +1,4 @@
-const name='phrase-practice-v1'
+const name='phrase-practice-v2'
 const root=new URL('./',self.location.href)
 const files=['./','index.html','study.js','bank.js','study.css','app.webmanifest','icon.png','icon.svg'].map(f=>new URL(f,root).href)
 self.addEventListener('install',event=>event.waitUntil(caches.open(name).then(c=>c.addAll(files)).then(()=>self.skipWaiting())))

@@ -30,7 +30,7 @@ try{const prev=JSON.parse(localStorage.getItem(key));if(prev?.records&&prev?.day
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{warning()}}
 function toast(msg){$('#toast').textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').textContent='',2050)}
 const rec=c=>db.records[c.id]
-const due=()=>bank.filter(c=>rec(c)?.due<=today()).sort((a,b)=>rec(a).due-rec(b).due||rec(b).miss-rec(a).miss)
+const due=()=>bank.filter(c=>rec(c)?.due<=today()).sort((a,b)=>rec(a).due-rec(b).due||Number(rec(b).weak)-Number(rec(a).weak)||rec(b).miss-rec(a).miss)
 const active=c=>rec(c)?.weak
 const marked=c=>db.saved.includes(c.id)
 const shuffled=items=>{let a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -88,7 +88,7 @@ function question(){
     <p>${c.meaning}。${c.hint}</p><div class="actions">${f.ok&&!f.guess&&!q.retry?btn('guess','我是猜的','minor'):''}${btn('next',(r.index===r.queue.length-1?'查看小结':'下一题')+ico('next'),'primary')}</div></section>`
   }else{
     const opts=q.options.map((v,i)=>btn('pick:'+i,'<span class="letter">'+'ABCD'[i]+'</span>'+v,'option')).join('')
-    const field=`<form class="row"><input aria-label="填入一个英文单词" maxlength="22" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" lang="en" enterkeyhint="done" placeholder="填一个词，首字母 ${c.answer[0]}" required><button class="primary">提交</button></form>`
+    const field=`<form class="row"><input aria-label="填入一个英文单词" maxlength="22" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" lang="en" enterkeyhint="done" placeholder="填一个词${c.group===2?'，首字母 '+c.answer[0]:''}" required><button class="primary">提交</button></form>`
     content=(q.typed?field:'<div class="options">'+opts+'</div>')+`<div class="actions">${btn('toggle',q.typed?ico('list')+'看选项':ico('pen')+'自己填','minor')}<span class="divider"></span>${btn('skip',ico('bulb')+'想不起来','minor')}</div>`
   }
   main.innerHTML=card+content
@@ -231,7 +231,7 @@ document.addEventListener('click',e=>{
     case 'close': modal.close();break
     case 'nav':page=arg;category=-1;search='';missedFilter=0;render();if(page==='learn')showFeedback();break
     case 'toggle':
-      q.typed=!q.typed;if(q.initialType&&!q.typed)q.assisted=true
+      q.typed=!q.typed;if(q.review||q.retry)q.assisted=true
       save();question();if(q.typed)$('form input').focus();break
     case 'pick':answer(q.options[arg]);break
     case 'skip':answer('');break
