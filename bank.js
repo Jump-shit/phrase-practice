@@ -6,7 +6,7 @@ depend [on] sth.|取决于某事|in for at|把 on 想成支点。depend on 和 r
 succeed [in] doing sth.|成功做成某事|to on for|成功做成用 succeed in doing，设法做成用 manage to do。|She succeeded _ solving the puzzle.|她成功解开了谜题。|Did they succeed _ raising enough money?|他们成功筹到足够的钱了吗？
 prevent sb. [from] doing sth.|阻止某人做某事|to of with|prevent、stop 和 keep 都能接 sb. from doing。|The rain prevented us _ going out.|大雨让我们没法出门。|What prevents you _ trying again?|是什么让你没能再试一次？
 contribute [to] sth.|促成某事|for in with|to 指向结果，后面可以接名词或动名词。|Daily walks contribute _ better sleep.|每天散步有助于改善睡眠。|Cars contribute _ air pollution.|汽车是造成空气污染的因素之一。
-apply [for] sth.|申请某物|with from at|申请的东西用 for，递交申请的机构用 to。|I plan to apply _ a scholarship.|我打算申请奖学金。|You can apply _ a visa online.|你可以在线申请签证。
+apply [for] sth.|申请某物|in from at|申请的东西用 for，递交申请的机构用 to。|I plan to apply _ a scholarship.|我打算申请奖学金。|You can apply _ a visa online.|你可以在线申请签证。
 belong [to] sb.|属于某人|for by at|物品作主语，主人放在 to 后，不用被动语态。|Who does this notebook belong _?|这本笔记本是谁的？|These keys belong _ our coach.|这些钥匙是我们教练的。
 focus [on] sth.|专注于某事|at for by|把注意力像镜头一样对准目标，记住 focus on。|Try to focus _ one task at a time.|试着一次专注于一项任务。|This chapter focuses _ climate change.|这一章重点讨论气候变化。
 result [in] sth.|导致某种结果|from at with|in 后面是结果，from 后面是原因。|The storm resulted _ several delays.|暴风雨导致了多次延误。|A small error can result _ a big loss.|一个小错误可能造成巨大损失。
@@ -57,7 +57,7 @@ be busy [with] sth.|忙于某事|on of to|名词前加 with，动名词可以直
 [make] a difference|产生影响|do take have|difference 前可以加 big，也可以说 make no difference。|One small act can _ a difference.|一个小小的举动也能带来改变。|Your words can _ a real difference.|你的话真能产生影响。
 [take] advantage of sth.|利用某物|make do catch|advantage 前用 take，换成 use 就说 make use of。|Let's _ advantage of the sunshine.|让我们好好利用这阳光吧。|You should _ advantage of this chance.|你应该利用这次机会。
 [draw] a conclusion|得出结论|do give put|draw 有引出的意思，想象从证据中引出结论。|Can we _ a conclusion from the data?|我们能从数据中得出结论吗？|Don't _ a conclusion too soon.|别太早下结论。
-[keep] a promise|信守诺言|save hold leave|许诺用 make，守诺用 keep，失信可用 break。|If you make a promise, _ it.|如果许下诺言，就要遵守。|I always try to _ my promises.|我总是尽力信守诺言。
+[keep] a promise|信守诺言|save hold leave|许诺用 make，守诺用 keep，失信可用 break。|It takes courage to _ a promise.|信守诺言需要勇气。|I always try to _ my promises.|我总是尽力信守诺言。
 [take] measures|采取措施|do get bring|措施 measures 和行动 action 都可以跟在 take 后。|We must _ measures to save water.|我们必须采取措施节水。|The school will _ measures to reduce waste.|学校将采取措施减少浪费。
 [make] use of sth.|利用某物|take do give|可在 use 前加 good 或 full，表示好好利用或充分利用。|We should _ good use of our time.|我们应该好好利用时间。|How can we _ full use of this room?|我们怎样才能充分利用这个房间？
 [catch] sight of sth.|突然看到某物|take make do|突然看见用 catch sight of，看不见了用 lose sight of。|Did you _ sight of the deer?|你瞥见那只鹿了吗？|We might _ sight of a whale.|我们可能会突然看到鲸鱼。
@@ -92,9 +92,9 @@ take [off]|起飞|up in over|飞机离开地面用 off，反过来降落用 land
 take [up] sth.|开始从事某事|off after down|拿起一项新爱好用 take up，也可表示占用时间或空间。|I want to take _ painting.|我想开始学画画。|He took _ swimming last year.|他去年开始学游泳。
 make [up] for sth.|弥补某事|off out in|make up 有补足的意思，for 后面接需要弥补的事情。|We must make _ for lost time.|我们必须弥补失去的时间。|Can money make _ for the loss?|钱能弥补这次损失吗？
 cut [down] on sth.|减少某物的用量|off out up|用量往下降是 down，再用 on 接具体对象。|I need to cut _ on sugar.|我需要减少糖的摄入。|Let's cut _ on plastic waste.|让我们减少塑料垃圾吧。
-look [into] sth.|调查某事|at for after|向里面看，表示深入调查，常与问题或原因搭配。|The police will look _ the case.|警方将调查这个案子。|We need to look _ the cause of the fire.|我们需要调查火灾原因。
+look [into] sth.|调查某事|up for after|向里面看，表示深入调查，常与问题或原因搭配。|The police will look _ the case.|警方将调查这个案子。|We need to look _ the cause of the fire.|我们需要调查火灾原因。
 set [up] sth.|建立某物|off out down|把机构搭建起来用 set up，出发则常用 set off。|Let's set _ a reading club.|我们成立一个读书会吧。|They set _ a local charity.|他们成立了一家当地慈善机构。
-work [out] sth.|算出或想出某事|up off on|out 强调得出了结果，work on 强调还在做。|Can you work _ the total cost?|你能算出总费用吗？|We finally worked _ the answer.|我们终于算出了答案。
+work [out] sth.|算出或想出某事|up off at|out 强调得出了结果，work on 强调还在做。|Can you work _ the total cost?|你能算出总费用吗？|We finally worked _ the answer.|我们终于算出了答案。
 turn [to] sb. for help|向某人求助|for with on|转向谁用 to，寻求什么用 for。|Who can I turn _ for help?|我可以向谁求助？|He turned _ a teacher for help.|他向一位老师求助了。
 go [over] sth.|复习某事|off away up|把内容从头到尾过一遍，记 go over。|Let's go _ our notes before the test.|考试前我们复习一下笔记吧。|Please go _ the rules once more.|请再复习一遍规则。
 keep [up] with sb.|跟上某人|off away out|保持同样的速度用 keep up，落后再追上用 catch up。|I can't keep _ with the runners.|我跟不上那些跑步的人。|Read daily to keep _ with the class.|每天阅读，跟上班级进度。
@@ -106,7 +106,7 @@ as a result [of] sth.|由于某事|in from for|有原因跟在后面要加 of，
 [in] addition to sth.|除某事之外还|on by with|to 是介词，后面接名词或动名词。|_ addition to English, I study French.|除了英语，我还学法语。|_ addition to swimming, she enjoys running.|除了游泳，她还喜欢跑步。
 [on] behalf of sb.|代表某人|at for with|替一群人发言时，先说 on behalf of 再接群体。|I spoke _ behalf of our class.|我代表全班发言。|_ behalf of the team, I thank you.|我代表团队向你致谢。
 [in] order to do sth.|为了做某事|on by for|in order to 后用动词原形，in order that 后接句子。|I left early _ order to catch the bus.|我早出门是为了赶上公交车。|_ order to save time, we took a taxi.|为了节省时间，我们打了车。
-[by] accident|偶然地|in on at|by accident 和 by chance 都表示偶然，故意则是 on purpose。|We met _ accident on a train.|我们在火车上偶遇。|I found this photo _ accident.|我偶然发现了这张照片。
+[by] accident|偶然地|in for at|by accident 和 by chance 都表示偶然，故意则是 on purpose。|We met _ accident on a train.|我们在火车上偶遇。|I found this photo _ accident.|我偶然发现了这张照片。
 [on] purpose|故意地|at by for|purpose 是目的，有意为之就说 on purpose。|Did you do that _ purpose?|你是故意那样做的吗？|He left the door open _ purpose.|他故意没关门。
 [in] advance|提前|at on by|提前安排用 in advance，也可以说 ahead of time。|Please book your tickets _ advance.|请提前订票。|Let me know _ advance if you can come.|如果你能来，请提前告诉我。
 [at] present|目前|on for by|at 指一个时间点，present 在这里表示现在。|No seats are available _ present.|目前没有空位。|_ present, I live near the school.|我目前住在学校附近。
